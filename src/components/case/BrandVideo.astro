@@ -1,0 +1,56 @@
+---
+import type { ImageMetadata } from "astro"
+
+// Vídeo de abertura em largura total. Um canvas atrás do vídeo estende as bordas de cada
+// quadro até as laterais da tela, para o vídeo "sangrar" sem faixas de cor fixa.
+// O arquivo de vídeo fica em /public (o Astro não otimiza vídeo).
+interface Props {
+  src: string
+  poster: ImageMetadata
+  label: string
+}
+const { src, poster, label } = Astro.props
+---
+
+<div id="brand-stage" class="w-full">
+  <video
+    class="mx-auto block h-auto w-full max-w-[1200px]"
+    src={src}
+    poster={poster.src}
+    aria-label={label}
+    muted
+    autoplay
+    loop
+    playsinline
+    preload="metadata"></video>
+</div>
+
+<style>
+  #brand-stage {
+    position: relative;
+  }
+  #brand-stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #brand-stage video {
+    position: relative;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%);
+    mask-image: linear-gradient(180deg, transparent, #000 12%);
+  }
+  @media (min-width: 1201px) {
+    #brand-stage video {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(180deg, transparent, #000 12%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(180deg, transparent, #000 12%);
+      mask-composite: intersect;
+    }
+  }
+</style>
+
+<script is:inline>
+(function(){var s=document.getElementById('brand-stage');if(!s)return;var v=s.querySelector('video');if(!v)return;var c=document.createElement('canvas');c.width=1;c.height=1;c.setAttribute('aria-hidden','true');s.insertBefore(c,s.firstChild);var x=c.getContext('2d');var e=document.createElement('canvas'),ex=e.getContext('2d',{willReadFrequently:true});var key='',img,o8,pix,lut,lut2,wt,pal,pal8,A,B,T,Hh,BW;function build(W,H){img=x.createImageData(W,H);o8=img.data;for(var z=3;z<o8.length;z+=4)o8[z]=255;var cx=(A+B)/2,cy=T+Hh/2,hw=BW/2,hh=Hh/2,kk=Math.max(1,Math.round((v.videoWidth||1200)/240)),off=(1+kk/2)*BW/(v.videoWidth||BW),hwS=hw-off,hhS=hh-(1+kk/2)*Hh/(v.videoHeight||Hh),P=[],Q1=[],Q2=[],WT=[];for(var py=0;py<H;py++)for(var px=0;px<W;px++){if(px>=A&&px<B&&py>=T)continue;var dx=px+.5-cx,dy=py+.5-cy,r2=dx*dx+dy*dy,ee,a,b,base,sd,t;if(px<A||px>=B){ee=Math.sqrt(Math.max(r2-hwS*hwS,0));if(ee>hh-.5)ee=hh-.5;a=Math.floor(cy+ee-T);b=Math.floor(cy-ee-T);a=a<0?0:a>Hh-1?Hh-1:a;b=b<0?0:b>Hh-1?Hh-1:b;base=dx<0?0:Hh;sd=.45*hh+Math.max(Math.abs(dx)-hw,0)*.8;t=dy/sd}else{ee=Math.sqrt(Math.max(r2-hhS*hhS,0));if(ee>hw-.5)ee=hw-.5;a=Math.floor(cx+ee-A);b=Math.floor(cx-ee-A);a=a<0?0:a>BW-1?BW-1:a;b=b<0?0:b>BW-1?BW-1:b;base=2*Hh;sd=.45*hw+Math.max(Math.abs(dy)-hh,0)*.8;t=dx/sd}t=.5+.5*t;t=t<0?0:t>1?1:t;t=t*t*(3-2*t);P.push((py*W+px)*4);Q1.push((base+a)*4);Q2.push((base+b)*4);WT.push(Math.round(t*256))}pix=new Int32Array(P);lut=new Int32Array(Q1);lut2=new Int32Array(Q2);wt=new Uint16Array(WT);pal=new Uint32Array(2*Hh+2*BW);pal8=new Uint8Array(pal.buffer);e.width=Math.max(2,BW);e.height=Hh+2}function draw(){var vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh||v.readyState<2)return;var SW=s.clientWidth,S=s.clientHeight;if(!SW||!S)return;var W=Math.max(1,Math.round(SW)),H=Math.max(1,Math.round(S));if(c.width!==W||c.height!==H){c.width=W;c.height=H}T=Math.max(0,Math.min(H-1,Math.round(v.offsetTop)));Hh=H-T;A=Math.max(0,Math.min(W-1,Math.round(v.offsetLeft)));B=Math.max(A+1,Math.min(W,Math.round(v.offsetLeft+v.offsetWidth)));BW=B-A;var nk=W+','+H+','+A+','+B+','+T;if(nk!==key){key=nk;build(W,H)}var k=Math.max(1,Math.round(vw/240));ex.drawImage(v,1,0,k,vh,0,0,1,Hh);ex.drawImage(v,vw-1-k,0,k,vh,1,0,1,Hh);ex.drawImage(v,0,1,vw,k,0,Hh,BW,1);ex.drawImage(v,0,vh-1-k,vw,k,0,Hh+1,BW,1);var s1=new Uint32Array(ex.getImageData(0,0,2,Hh).data.buffer),s2=new Uint32Array(ex.getImageData(0,Hh,BW,2).data.buffer),j;for(j=0;j<Hh;j++){pal[j]=s1[2*j];pal[Hh+j]=s1[2*j+1]}for(j=0;j<BW;j++){pal[2*Hh+j]=s2[j];pal[2*Hh+BW+j]=s2[BW+j]}for(j=0;j<pix.length;j++){var q=pix[j],u=lut[j],v2=lut2[j],w=wt[j],iw=256-w;o8[q]=(pal8[u]*w+pal8[v2]*iw)>>8;o8[q+1]=(pal8[u+1]*w+pal8[v2+1]*iw)>>8;o8[q+2]=(pal8[u+2]*w+pal8[v2+2]*iw)>>8}if(A>0)x.putImageData(img,0,0,0,0,A,H);if(B<W)x.putImageData(img,0,0,B,0,W-B,H);if(T>0)x.putImageData(img,0,0,A,0,BW,T);x.drawImage(v,0,0,vw,vh,A,T,BW,Hh)}var dead=false;function safe(){if(dead)return;try{draw()}catch(e){dead=true}}if('requestVideoFrameCallback' in v){var f=function(){safe();if(!dead)v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}else{(function loop(){safe();if(!dead)requestAnimationFrame(loop)})()}v.addEventListener('loadeddata',safe);v.addEventListener('seeked',safe);window.addEventListener('resize',safe);requestAnimationFrame(safe)})();
+</script>
