@@ -1,11 +1,15 @@
 ---
 interface Props {
   items: { value: string; unit?: string; label: string }[]
+  /** Número de colunas a partir do tablet. */
+  columns?: 2 | 3
+  /** Centraliza o texto de cada número. */
+  center?: boolean
 }
-const { items } = Astro.props
+const { items, columns = 3, center = false } = Astro.props
 ---
 
-<ul class="m-0 grid list-none grid-cols-1 gap-10 p-0 md:grid-cols-3 md:gap-8">
+<ul class:list={["m-0 grid list-none grid-cols-1 gap-10 p-0 md:gap-8", columns === 2 ? "md:grid-cols-2" : "md:grid-cols-3", center && "text-center"]}>
   {
     items.map((item) => (
       <li class="m-0">

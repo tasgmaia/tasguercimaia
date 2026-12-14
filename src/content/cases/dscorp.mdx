@@ -1,0 +1,182 @@
+---
+company: Globo
+year: 2026
+title: One language with many accents, a design system for internal products.
+status: published
+order: 0
+cover: ../../assets/cases/dscorp/table-light.webp
+coverAlt: A Globo internal product built with the design system, showing a data table
+coverBg: "#eef2f8"
+coverSize: 80%
+coverAnchor: bottom
+---
+
+import CaseIntro from "../../components/case/CaseIntro.astro"
+import BrandVideo from "../../components/case/BrandVideo.astro"
+import Section from "../../components/case/Section.astro"
+import Figure from "../../components/case/Figure.astro"
+import PlatformGrid from "../../components/case/PlatformGrid.astro"
+import MediaText from "../../components/case/MediaText.astro"
+import Stats from "../../components/case/Stats.astro"
+import ProcessIndex from "../../components/case/ProcessIndex.astro"
+import BackLink from "../../components/case/BackLink.astro"
+import brandPoster from "../../assets/cases/dscorp/brand-poster.jpg"
+import brandArchitecture from "../../assets/cases/dscorp/brand-architecture.webp"
+import solutionsMap from "../../assets/cases/dscorp/solutions-map.webp"
+import taskForce from "../../assets/cases/dscorp/task-force.webp"
+import shellAnatomy from "../../assets/cases/dscorp/shell-anatomy.webp"
+import navigationLevels from "../../assets/cases/dscorp/navigation-levels.webp"
+import headerVariants from "../../assets/cases/dscorp/header-variants.webp"
+import coreComponents from "../../assets/cases/dscorp/core-components.webp"
+import tableLight from "../../assets/cases/dscorp/table-light.webp"
+import tableDark from "../../assets/cases/dscorp/table-dark.webp"
+import appliedHome from "../../assets/cases/dscorp/applied-home.webp"
+import appliedRecords from "../../assets/cases/dscorp/applied-records.webp"
+import figmaAnalytics from "../../assets/cases/dscorp/figma-analytics.webp"
+import p01 from "../../assets/cases/dscorp/platforms/01.webp"
+import p02 from "../../assets/cases/dscorp/platforms/02.webp"
+import p03 from "../../assets/cases/dscorp/platforms/03.webp"
+import p04 from "../../assets/cases/dscorp/platforms/04.webp"
+import p05 from "../../assets/cases/dscorp/platforms/05.webp"
+import p06 from "../../assets/cases/dscorp/platforms/06.webp"
+import p07 from "../../assets/cases/dscorp/platforms/07.webp"
+import p08 from "../../assets/cases/dscorp/platforms/08.webp"
+import p09 from "../../assets/cases/dscorp/platforms/09.webp"
+import p10 from "../../assets/cases/dscorp/platforms/10.webp"
+import p11 from "../../assets/cases/dscorp/platforms/11.webp"
+import p12 from "../../assets/cases/dscorp/platforms/12.webp"
+import p13 from "../../assets/cases/dscorp/platforms/13.webp"
+import p14 from "../../assets/cases/dscorp/platforms/14.webp"
+import p15 from "../../assets/cases/dscorp/platforms/15.webp"
+
+<CaseIntro
+  label="Globo 2026"
+  title="One language with many accents: a design system for internal products"
+  description="More than 40 internal platforms looked and behaved differently. We built a shared foundation that, between April 2025 and March 2026, 18 teams used with 464,385 component insertions in Figma."
+/>
+
+<BrandVideo
+  src="/videos/dscorp-brand.mp4"
+  poster={brandPoster}
+  label="Globo brand identity in motion, ending on tvglobo, globoplay and globo.com"
+/>
+
+<Section label="Overview" title="One design system for the tools Globo's workforce uses">
+
+Globo is a Brazilian media company with US$3.6 billion in revenue, more than 14,000 employees and more than 200 million users. The brand works across corporate, hybrid and branded contexts. This project sits in the corporate one: the software Globo’s own workforce uses.
+
+</Section>
+
+<Figure image={brandArchitecture} alt="Globo's brand architecture, from corporate systems to sub-brands." caption="Globo's brand architecture, from corporate systems to sub-brands." />
+
+<Section label="The problem" title="Every tool looked and felt different">
+
+Globo runs specialized software for almost everything, from studio space and cameras to complex financial calculations. Every tool looked and felt different. Employees switched between them all day, with a heavy cognitive load.
+
+</Section>
+
+<PlatformGrid
+  images={[p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15]}
+  label="A sample of the internal platforms before unification."
+  caption="A sample of the internal platforms before unification."
+/>
+
+<Section label="Project objective" title="Improve employee productivity, reduce engineering maintenance costs and create a technical foundation that speeds up design and engineering." />
+
+<Section label="User goal" title="Move between internal tools with simpler, predictable interactions." />
+
+<Section label="My role">
+
+I was a Staff Product Designer. I defined the adoption strategy, formed a Design Critique Group with representatives from different areas and set up a task force of design system enthusiasts to build the most needed components.
+
+</Section>
+
+<ProcessIndex
+  label="The process"
+  items={[
+    { text: "Mapping the solutions", href: "#mapping" },
+    { text: "Design decisions", href: "#decisions" },
+    { text: "The system", href: "#system" },
+  ]}
+/>
+
+<Section id="mapping" label="Mapping the solutions" title="We started by mapping what already existed">
+
+We mapped the existing solutions, one card per application: screenshots, name, description, features and main users.
+
+</Section>
+
+<Figure image={solutionsMap} alt="The map of corporate and HR solutions, including those with no UX involvement." caption="The map of corporate and HR solutions, including those with no UX involvement." />
+
+<Section id="decisions" label="Design decisions" title="Start with what repeats">
+
+We applied the Pareto principle to the B2B design system. Navigation, tables and forms made up the common 80%. Particular cases were the remaining 20%.
+
+</Section>
+
+<Section>
+
+<Stats
+  columns={2}
+  center
+  items={[
+    { value: "80%", label: "Navigation, tables, forms" },
+    { value: "20%", label: "Particular cases" },
+  ]}
+/>
+
+</Section>
+
+<MediaText title="Influence over mandate" image={taskForce} alt="The task force working inside the wider design team.">
+
+I chose not to impose a new design from the top down. We mapped the roadmap of every product team to find the right moment for adoption. Critique with representatives made decisions collective, so the system became a community asset. The task force worked inside the wider design team.
+
+</MediaText>
+
+<Section title="Tokens as the single source of truth">
+
+We built the foundation on Figma Variables and design tokens, on top of a standard navigation framework. A brand adjustment made in the tokens can propagate to the applications that use them, without screen by screen rework.
+
+</Section>
+
+<Figure image={shellAnatomy} alt="Shell anatomy: menu, header, breadcrumbs and feedback." caption="Shell anatomy: menu, header, breadcrumbs and feedback." narrow />
+
+<Section title="A modular global navigation">
+
+This was the hardest challenge. A financial analyst needed maximum screen density for complex tables. A studio manager needed to switch context between assets without friction. A static menu could not serve both, so we built a modular information architecture that hosts different application types and keeps the focus on data.
+
+</Section>
+
+<Figure image={navigationLevels} alt="Three levels of navigation with grouped items." caption="Three levels of navigation with grouped items." narrow />
+
+<Figure image={headerVariants} alt="Header variants: default, blue and inverse, on desktop and compact sizes." caption="Header variants: default, blue and inverse, on desktop and compact sizes." />
+
+<Section id="system" label="The system" title="A shared library applied to real products" />
+
+<Figure image={coreComponents} alt="Core components with usage documentation and color definitions." caption="Core components with usage documentation and color definitions." />
+
+<Figure image={tableLight} alt="Table view in light mode." caption="Table view in light mode." />
+
+<Figure image={tableDark} alt="The same view in dark mode." caption="The same view in dark mode." />
+
+<Figure image={appliedHome} alt="Applied: a home screen for talent curation." caption="Applied: a home screen for talent curation." />
+
+<Figure image={appliedRecords} alt="Applied: data-dense record screens." caption="Applied: data-dense record screens." />
+
+<Section id="outcomes" label="Outcomes">
+
+<Stats
+  items={[
+    { value: "18", label: "Teams using the library" },
+    { value: "44", label: "Components" },
+    { value: "464", unit: "k", label: "464,385 component insertions in 12 months" },
+  ]}
+/>
+
+Corporate Systems accounts for about two thirds of the insertions, which shows where adoption is deepest and where it can still grow.
+
+</Section>
+
+<Figure image={figmaAnalytics} alt="Figma Analytics, April 2025 to March 2026." caption="Figma Analytics, April 2025 to March 2026." />
+
+<BackLink />

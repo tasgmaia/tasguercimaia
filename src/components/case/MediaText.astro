@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+
+// Seção com imagem à esquerda (2/5) e texto à direita. Empilha no mobile.
+interface Props {
+  id?: string
+  label?: string
+  title?: string
+  image: ImageMetadata
+  alt: string
+}
+const { id, label, title, image, alt } = Astro.props
+---
+
+<section id={id} class="mx-auto w-full max-w-[800px] scroll-mt-24 px-4 pt-12 pb-4 md:pt-20">
+  {label && <p class="m-0 font-sans text-gray-d">{label}</p>}
+  {title && <h2 class="mt-2 mb-8 text-2xl leading-tight font-normal md:text-4xl">{title}</h2>}
+  <div class="flex flex-col items-start gap-6 md:flex-row md:gap-8">
+    <figure class="m-0 w-full md:w-2/5">
+      <Image src={image} alt={alt} widths={[640, 1018]} sizes="(min-width: 768px) 320px, 100vw" class="block h-auto w-full" />
+    </figure>
+    <div class="case-prose w-full flex-1">
+      <slot />
+    </div>
+  </div>
+</section>
